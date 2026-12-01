@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Verdict.Server</RootNamespace>
+    <AssemblyName>Verdict.Server</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Verdict.Shared\Verdict.Shared.csproj" />
+  </ItemGroup>
+</Project>

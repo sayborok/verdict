@@ -1,0 +1,30 @@
+## .NET / Visual Studio
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+TestResults/
+
+## WDK / C++ Kernel Driver artifacts
+src/Driver/x64/
+src/Driver/Debug/
+src/Driver/Release/
+*.sys
+*.pdb
+*.cer
+*.pfx
+*.cat
+*.tlog
+*.log
+
+## IDE & OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

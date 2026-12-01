@@ -1,0 +1,39 @@
+;
+; VerdictDrv.inf - Minimal WDM Service INF for Verdict Kernel Driver
+;
+
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = System
+ClassGuid   = {4d36e97d-e325-11ce-bfc1-08002be10318}
+Provider    = %ManufacturerName%
+CatalogFile = VerdictDrv.cat
+DriverVer   = 12/01/2026,1.0.0.0
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir = 13
+
+[SourceDisksNames]
+1 = %DiskName%,,,""
+
+[SourceDisksFiles]
+VerdictDrv.sys = 1,,
+
+[DefaultInstall.NTamd64]
+CopyFiles = @VerdictDrv.sys
+
+[DefaultInstall.NTamd64.Services]
+AddService = VerdictDrv,,Verdict_Service_Inst
+
+[Verdict_Service_Inst]
+DisplayName    = %ServiceName%
+ServiceType    = 1               ; SERVICE_KERNEL_DRIVER
+StartType      = 3               ; SERVICE_DEMAND_START
+ErrorControl   = 1               ; SERVICE_ERROR_NORMAL
+ServiceBinary  = %13%\VerdictDrv.sys
+
+[Strings]
+ManufacturerName = "Verdict Open Source"
+ServiceName      = "Verdict Kernel Protection Driver"
+DiskName         = "Verdict Driver Installation Disk"
